@@ -14,8 +14,8 @@ class RagClient:
         self.session = None
         self.transport = None   # 用来保存 stdio_client 的上下文管理器
         self.client = OpenAI(
-            api_key=os.getenv("DEEPSEEK_API_KEY"),
-            base_url="https://api.deepseek.com"
+            api_key=os.getenv("DASHSCOPE_API_KEY"),
+            base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
         )
 
     async def connect(self, server_script: str):
@@ -46,7 +46,7 @@ class RagClient:
         
         # 2. 使用 DeepSeek 模型生成回答
         response = self.client.chat.completions.create(
-            model="deepseek-chat",
+            model="deepseek-v3",
             messages=[
                 {"role": "system", "content": "你是一个专业的医学助手，请根据提供的医学文档回答问题。"},
                 {"role": "user", "content": f"问题：{q}\n\n相关文档：\n{result}\n\n请根据以上文档回答我的问题。"}
